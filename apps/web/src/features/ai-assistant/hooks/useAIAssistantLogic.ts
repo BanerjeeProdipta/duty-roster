@@ -41,10 +41,6 @@ function normalizeText(text: string): string {
 	return result;
 }
 
-const AGENT_URL =
-	process.env.NEXT_PUBLIC_SERVER_URL?.replace(/\/+$/, "") ??
-	"http://localhost:3000";
-
 interface PendingConfirmation {
 	nurseName: string;
 	nurseId: string | null;
@@ -160,7 +156,7 @@ export function useAIAssistantLogic({
 			history?: { role: string; content: string }[],
 		): Promise<{ response: string; bnResponse: string } | null> => {
 			try {
-				const res = await fetch(`${AGENT_URL}/api/agent`, {
+				const res = await fetch("/api/agent", {
 					method: "POST",
 					headers: { "Content-Type": "application/json" },
 					body: JSON.stringify({ text, history }),
